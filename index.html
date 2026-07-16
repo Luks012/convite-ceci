@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Um convite especial</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,500;0,600;1,500&family=Karla:wght@400;500;700&display=swap');
+
+  :root{
+    --rose: #5b8bb0;
+    --rose-deep: #35577a;
+    --blush: #eaf3f9;
+    --paper: #fbfdff;
+    --ink: #2d3944;
+    --line: #d5e6f0;
+  }
+
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    background:
+      radial-gradient(circle at 15% 20%, #dcecf7 0%, transparent 45%),
+      radial-gradient(circle at 85% 80%, #c9e2f0 0%, transparent 45%),
+      var(--blush);
+    font-family:'Karla', sans-serif;
+    color:var(--ink);
+    padding:24px;
+    overflow-x:hidden;
+  }
+
+  .card{
+    background:var(--paper);
+    width:100%;
+    max-width:440px;
+    border-radius:22px;
+    padding:40px 32px 32px;
+    box-shadow:0 20px 60px -20px rgba(53,87,122,0.3);
+    text-align:center;
+    position:relative;
+    animation:rise .6s cubic-bezier(.2,.8,.2,1);
+  }
+
+  @keyframes rise{
+    from{opacity:0; transform:translateY(18px) scale(.98);}
+    to{opacity:1; transform:translateY(0) scale(1);}
+  }
+
+  .eyebrow{
+    font-size:12px;
+    letter-spacing:.14em;
+    text-transform:uppercase;
+    color:var(--rose);
+    font-weight:700;
+    margin-bottom:10px;
+  }
+
+  h1{
+    font-family:'Fraunces', serif;
+    font-size:27px;
+    font-weight:600;
+    line-height:1.25;
+    margin:0 0 8px;
+    color:var(--rose-deep);
+  }
+
+  p.sub{
+    font-size:14.5px;
+    color:#8a6a72;
+    margin:0 0 24px;
+    line-height:1.5;
+  }
+
+  .btn{
+    display:block;
+    width:100%;
+    padding:15px 20px;
+    border:none;
+    border-radius:100px;
+    font-family:'Karla', sans-serif;
+    font-weight:700;
+    font-size:15px;
+    cursor:pointer;
+    transition:transform .15s ease, box-shadow .15s ease;
+  }
+  .btn:focus-visible{ outline:3px solid var(--rose-deep); outline-offset:2px; }
+
+  .btn-primary{
+    background:var(--rose);
+    color:#fff;
+    box-shadow:0 10px 24px -8px rgba(91,139,176,.55);
+  }
+  .btn-primary:hover{ transform:translateY(-2px); box-shadow:0 14px 28px -8px rgba(91,139,176,.65); }
+  .btn-primary:disabled{
+    background:#e7c6cf; box-shadow:none; cursor:not-allowed; transform:none;
+  }
+
+  .btn-ghost{
+    background:transparent;
+    border:1.5px solid var(--line);
+    color:#a4818a;
+    margin-top:12px;
+    font-size:13px;
+    padding:10px;
+    position:relative;
+  }
+
+  .options{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:12px;
+    margin-bottom:10px;
+  }
+  .option{
+    border:1.5px solid var(--line);
+    background:#fff;
+    border-radius:14px;
+    padding:16px 10px;
+    cursor:pointer;
+    font-size:13.5px;
+    font-weight:500;
+    transition:all .15s ease;
+  }
+  .option .emoji{ font-size:24px; display:block; margin-bottom:6px; }
+  .option:hover{ border-color:var(--rose); }
+  .option.selected{
+    border-color:var(--rose);
+    background:var(--blush);
+    box-shadow:0 0 0 2px var(--rose) inset;
+  }
+
+  .field-label{
+    text-align:left;
+    font-size:12px;
+    font-weight:700;
+    color:var(--rose-deep);
+    text-transform:uppercase;
+    letter-spacing:.06em;
+    margin:20px 0 8px;
+  }
+
+  .divider{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    margin:22px 0 6px;
+    color:#c79aa5;
+    font-size:11.5px;
+    text-transform:uppercase;
+    letter-spacing:.1em;
+    font-weight:700;
+  }
+  .divider::before, .divider::after{
+    content:'';
+    flex:1;
+    height:1px;
+    background:var(--line);
+  }
+
+  .days{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:7px;
+    max-height:210px;
+    overflow-y:auto;
+    padding-right:2px;
+  }
+  .times{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:8px;
+    margin-bottom:6px;
+  }
+  .pill{
+    border:1.5px solid var(--line);
+    background:#fff;
+    border-radius:10px;
+    padding:10px 4px;
+    font-size:12.5px;
+    cursor:pointer;
+    transition:all .15s ease;
+  }
+  .pill:hover{ border-color:var(--rose); }
+  .pill.selected{
+    background:var(--rose);
+    color:#fff;
+    border-color:var(--rose);
+  }
+
+  .summary{
+    text-align:left;
+    background:var(--blush);
+    border-radius:14px;
+    padding:16px 18px;
+    margin:20px 0 24px;
+    font-size:14.5px;
+    line-height:2;
+  }
+  .summary b{ color:var(--rose-deep); }
+
+  .step{ display:none; }
+  .step.active{ display:block; }
+
+  .flowers{
+    position:fixed;
+    inset:0;
+    pointer-events:none;
+    overflow:hidden;
+    z-index:-1;
+  }
+  .flowers span{
+    position:absolute;
+    top:-40px;
+    font-size:20px;
+    opacity:.55;
+    animation:fall linear infinite;
+  }
+  @keyframes fall{
+    to{ transform:translateY(110vh) rotate(200deg); }
+  }
+
+  .note{
+    font-size:11.5px;
+    color:#b79aa1;
+    margin-top:18px;
+    font-style:italic;
+  }
+</style>
+</head>
+<body>
+
+<div class="flowers" id="flowers"></div>
+
+<!-- ============ STEP 1: convite ============ -->
+<div class="card step active" id="step-1">
+  <div class="eyebrow">Um convite</div>
+  <h1>🌷 Vamos sair?</h1>
+  <p class="sub">Prometo que vai valer a pena.</p>
+  <button class="btn btn-primary" id="yesBtn">Sim</button>
+  <button class="btn btn-ghost" id="noBtn">Não</button>
+</div>
+
+<!-- ============ STEP 2: local ============ -->
+<div class="card step" id="step-2">
+  <div class="eyebrow">Passo 1 de 3</div>
+  <h1>Onde rola? 📍</h1>
+  <p class="sub">Escolhe a região que fica melhor pra você.</p>
+  <div class="options" id="locationOptions">
+    <div class="option" data-loc="Barra"><span class="emoji">🏖️</span>Barra</div>
+    <div class="option" data-loc="Botafogo"><span class="emoji">🌉</span>Botafogo</div>
+    <div class="option" data-loc="Leblon"><span class="emoji">🌴</span>Leblon</div>
+    <div class="option" data-loc="Recreio"><span class="emoji">🌊</span>Recreio</div>
+  </div>
+  <button class="btn btn-primary" id="locNext" disabled style="margin-top:14px">Próximo</button>
+</div>
+
+<!-- ============ STEP 3: comida ou experiência ============ -->
+<div class="card step" id="step-3">
+  <div class="eyebrow">Passo 2 de 3</div>
+  <h1>Comida ou rolê? 🍽️</h1>
+  <p class="sub">Escolhe só uma opção, seja comida ou experiência.</p>
+
+  <div class="field-label">Comida</div>
+  <div class="options" id="foodOptions">
+    <div class="option" data-activity="Pizza"><span class="emoji">🍕</span>Pizza</div>
+    <div class="option" data-activity="Pasta"><span class="emoji">🍝</span>Pasta</div>
+    <div class="option" data-activity="Burger"><span class="emoji">🍔</span>Burger</div>
+    <div class="option" data-activity="Carne"><span class="emoji">🥩</span>Carne</div>
+  </div>
+
+  <div class="divider">ou</div>
+
+  <div class="field-label">Experiência</div>
+  <div class="options" id="experienceOptions">
+    <div class="option" data-activity="Cinema"><span class="emoji">🎬</span>Cinema</div>
+    <div class="option" data-activity="Teatro"><span class="emoji">🎭</span>Teatro</div>
+    <div class="option" data-activity="Trilha (bondinho)"><span class="emoji">🚡</span>Trilha</div>
+  </div>
+
+  <button class="btn btn-primary" id="activityNext" disabled style="margin-top:16px">Próximo</button>
+</div>
+
+<!-- ============ STEP 4: dia e hora ============ -->
+<div class="card step" id="step-4">
+  <div class="eyebrow">Passo 3 de 3</div>
+  <h1>Quando você tá livre? 🐾</h1>
+
+  <div class="field-label">Escolhe o dia</div>
+  <div class="days" id="dayOptions"></div>
+
+  <div class="field-label">Almoço</div>
+  <div class="times">
+    <div class="pill" data-time="12h">12h</div>
+    <div class="pill" data-time="13h">13h</div>
+    <div class="pill" data-time="14h">14h</div>
+  </div>
+
+  <div class="field-label">Jantar</div>
+  <div class="times" id="dinnerTimes">
+    <div class="pill" data-time="18h">18h</div>
+    <div class="pill" data-time="19h">19h</div>
+    <div class="pill" data-time="20h">20h</div>
+  </div>
+
+  <button class="btn btn-primary" id="setDate" style="margin-top:20px" disabled>Marcar 🩰</button>
+</div>
+
+<!-- ============ STEP 5: confirmação ============ -->
+<div class="card step" id="step-5">
+  <div class="eyebrow">Combinado!</div>
+  <h1>I'm counting the days 🌼</h1>
+  <div class="summary" id="summaryBox"></div>
+  <p class="sub">Proibido desmarcar. 🫪</p>
+  <p class="note">Sim, eu tenho bastante tempo livre… e antes que eu me esqueça: nense. 🇭🇺</p>
+</div>
+
+<script>
+  // Cole aqui o endpoint do Formspree (veja instruções que te passei)
+  const FORM_ENDPOINT = "https://formspree.io/f/mykrkkga";
+
+  // pétalas caindo (efeito decorativo)
+  const flowersEl = document.getElementById('flowers');
+  const petals = ['🌷','🌸','🩰','✨','🎀'];
+  for(let i=0;i<14;i++){
+    const s = document.createElement('span');
+    s.textContent = petals[Math.floor(Math.random()*petals.length)];
+    s.style.left = Math.random()*100+'vw';
+    s.style.animationDuration = (8+Math.random()*10)+'s';
+    s.style.animationDelay = (Math.random()*10)+'s';
+    s.style.fontSize = (14+Math.random()*14)+'px';
+    flowersEl.appendChild(s);
+  }
+
+  function goTo(step){
+    document.querySelectorAll('.step').forEach(s=>s.classList.remove('active'));
+    document.getElementById('step-'+step).classList.add('active');
+  }
+
+  // STEP 1 — botão SIM / botão NÃO foge do cursor
+  document.getElementById('yesBtn').addEventListener('click', ()=> goTo(2));
+  const noBtn = document.getElementById('noBtn');
+  noBtn.addEventListener('mouseenter', ()=>{
+    const x = (Math.random()-0.5)*160;
+    const y = (Math.random()-0.5)*60;
+    noBtn.style.transform = `translate(${x}px, ${y}px)`;
+  });
+
+  // STEP 2 — local
+  let chosenLocation = null;
+  document.querySelectorAll('#locationOptions .option').forEach(opt=>{
+    opt.addEventListener('click', ()=>{
+      document.querySelectorAll('#locationOptions .option').forEach(o=>o.classList.remove('selected'));
+      opt.classList.add('selected');
+      chosenLocation = opt.dataset.loc;
+      document.getElementById('locNext').disabled = false;
+    });
+  });
+  document.getElementById('locNext').addEventListener('click', ()=> goTo(3));
+
+  // STEP 3 — comida OU experiência (mutuamente exclusivo entre os dois grupos)
+  let chosenActivity = null;
+  document.querySelectorAll('#foodOptions .option, #experienceOptions .option').forEach(opt=>{
+    opt.addEventListener('click', ()=>{
+      document.querySelectorAll('#foodOptions .option, #experienceOptions .option').forEach(o=>o.classList.remove('selected'));
+      opt.classList.add('selected');
+      chosenActivity = opt.dataset.activity;
+      document.getElementById('activityNext').disabled = false;
+    });
+  });
+  document.getElementById('activityNext').addEventListener('click', ()=> goTo(4));
+
+  // STEP 4 — dias de 18/07 a 03/08/2026 + horários
+  const weekdays = ['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'];
+  const dayBox = document.getElementById('dayOptions');
+  const start = new Date(2026, 6, 18);  // 18/07/2026
+  const end   = new Date(2026, 7, 3);   // 03/08/2026
+  for(let d = new Date(start); d <= end; d.setDate(d.getDate()+1)){
+    const label = `${weekdays[d.getDay()]} ${String(d.getDate()).padStart(2,'0')}/${String(d.getMonth()+1).padStart(2,'0')}`;
+    const el = document.createElement('div');
+    el.className = 'pill';
+    el.textContent = label;
+    el.dataset.value = label;
+    dayBox.appendChild(el);
+  }
+
+  let chosenDay = null, chosenTime = null;
+
+  function checkStep4(){
+    document.getElementById('setDate').disabled = !(chosenDay && chosenTime);
+  }
+
+  dayBox.addEventListener('click', (e)=>{
+    if(!e.target.classList.contains('pill')) return;
+    dayBox.querySelectorAll('.pill').forEach(p=>p.classList.remove('selected'));
+    e.target.classList.add('selected');
+    chosenDay = e.target.dataset.value;
+    checkStep4();
+  });
+
+  document.querySelectorAll('.times .pill').forEach(pill=>{
+    pill.addEventListener('click', ()=>{
+      document.querySelectorAll('.times .pill').forEach(p=>p.classList.remove('selected'));
+      pill.classList.add('selected');
+      chosenTime = pill.dataset.time;
+      checkStep4();
+    });
+  });
+
+  document.getElementById('setDate').addEventListener('click', ()=>{
+    document.getElementById('summaryBox').innerHTML =
+      `📍 <b>${chosenLocation}</b><br>🍽️ <b>${chosenActivity}</b><br>📅 <b>${chosenDay}</b><br>⏰ <b>${chosenTime}</b>`;
+    goTo(5);
+
+    // Envia a resposta pro seu e-mail via Formspree (se configurado)
+    if(FORM_ENDPOINT){
+      fetch(FORM_ENDPOINT, {
+        method: 'POST',
+        headers: { 'Accept': 'application/json', 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          resposta: 'Ela disse SIM! 🎉',
+          local: chosenLocation,
+          atividade: chosenActivity,
+          dia: chosenDay,
+          horario: chosenTime
+        })
+      }).catch(()=>{ /* envio falhou silenciosamente, a tela de confirmação já mostrou tudo */ });
+    }
+  });
+</script>
+
+</body>
+</html>
